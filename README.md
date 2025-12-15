@@ -1,1 +1,1 @@
-# Leave-Application
+This is a learning-based demo project created to understand core application flow.It allows students to log in, manage a personal to-do list, and apply for leave.Staff users can review leave requests and approve or reject them.The project focuses on role-based access and basic workflow management.
