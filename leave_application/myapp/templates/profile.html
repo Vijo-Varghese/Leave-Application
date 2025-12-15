@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+{% for i in messages %}
+    <script>
+        alert("{{i}}")
+    </script>
+{% endfor %}
+
+<div style="max-width: 500px; margin: 40px auto; font-family: Arial, sans-serif; border: 1px solid #ddd; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); background-color: #fafafa;">
+
+    <h1 style="text-align: center; margin-bottom: 20px; color: #2c3e50;">Update Profile</h1>
+
+    <!-- Profile Photo -->
+    <div style="text-align: center; margin-bottom: 20px;">
+        {% if std.photo %}
+            <img src="{{ std.photo.url }}" width="150" height="150" alt="student Photo" style="border-radius: 50%; border: 2px solid #ccc; object-fit: cover; margin-bottom: 10px;">
+        {% else %}
+            <div style="width: 150px; height: 150px; background-color: #eee; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px;">
+                <span style="color: #888;">No photo</span>
+            </div>
+        {% endif %}
+    </div>
+
+    <form action="{% url 'profile' std.id %}" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <label for="name" style="display:block; margin-bottom:5px; font-weight:bold;">Name:</label>
+        <input type="text" name="name" value="{{std.name}}" style="width:100%; padding:8px; margin-bottom:15px; border-radius:5px; border:1px solid #ccc;">
+
+        <label for="classname" style="display:block; margin-bottom:5px; font-weight:bold;">Classname:</label>
+        <input type="text" name="classname" value="{{std.classname}}" style="width:100%; padding:8px; margin-bottom:15px; border-radius:5px; border:1px solid #ccc;">
+
+        <label for="username" style="display:block; margin-bottom:5px; font-weight:bold;">Username:</label>
+        <input type="text" name="username" value="{{std.username}}" readonly style="width:100%; padding:8px; margin-bottom:15px; border-radius:5px; border:1px solid #ccc; background-color:#f0f0f0;">
+
+        <label for="password" style="display:block; margin-bottom:5px; font-weight:bold;">Password:</label>
+        <input type="password" name="password" value="{{std.password}}" readonly style="width:100%; padding:8px; margin-bottom:15px; border-radius:5px; border:1px solid #ccc; background-color:#f0f0f0;">
+
+        <label for="photo" style="display:block; margin-bottom:5px; font-weight:bold;">Change Photo:</label>
+        <input type="file" name="photo" style="width:100%; margin-bottom:20px;">
+
+        <button type="submit" style="width:100%; padding:10px; border:none; background-color: #4a6274;  color:white; font-weight:bold; border-radius:5px; cursor:pointer;">Submit</button>
+    </form>
+
+    <div style="text-align:center; margin-top:15px;">
+        <a href="{% url 'change_password' std.id %}" style="color:#3498db; text-decoration:none; font-weight:bold;">Change Password</a>
+    </div>
+
+</div>
+{% endblock %}

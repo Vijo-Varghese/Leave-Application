@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+
+{% block title %}View Student{% endblock %}
+
+{% block content %}
+{% for i in messages %}
+    <script>
+        alert("{{i}}")
+    </script>
+{% endfor %}
+<div style="max-width: 900px; margin: 40px auto; font-family: Arial, sans-serif;">
+
+    <h1 style="text-align: center; margin-bottom: 30px; color: #2c3e50;">Welcome {{ request.user.first_name }}</h1>
+
+    {% if request.user.is_authenticated %}
+        {% if role == "student" %}
+            <!-- TO DO LIST -->
+            <div style="margin-bottom: 50px; text-align: center;">
+                <h3 style="color: #34495e; margin-bottom: 15px;">To Do List</h3>
+                <table style="width: 100%; border-collapse: collapse; box-shadow: 0 4px 8px rgba(0,0,0,0.05);">
+                    <thead style="background-color: #f8f4ee; color: #2c3e50;">
+                        <tr>
+                            <th style="padding: 10px;">Task</th>
+                            <th style="padding: 10px;">Due</th>
+                            <th style="padding: 10px;">Status</th>
+                            <th colspan="2" style="padding: 10px;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in data %}
+                            <tr style="text-align: center; border-bottom: 1px solid #ddd;">
+                                <td style="padding: 8px;">{% if i.completed == 'completed' %}<strike>{{ i.task }}</strike>{% else %}{{ i.task }}{% endif %}</td>
+                                <td style="padding: 8px;">{% if i.completed == 'completed' %}<strike>{{ i.due }}</strike>{% else %}{{ i.due }}{% endif %}</td>
+                                <td style="padding: 8px;">
+                                    {% if i.completed == 'completed' %}
+                                        <span style="color: green; font-weight: bold;">{{ i.completed }}</span>
+                                    {% else %}
+                                        <span style="color: orange;">{{ i.completed }}</span>
+                                    {% endif %}
+                                </td>
+                                {% if i.completed == 'completed' %}
+                                    <td colspan="2" style="padding: 8px;"><a href="{% url 'task_delete' i.id %}" style="color: white; background-color: #e74c3c; padding: 5px 12px; border-radius: 5px; text-decoration: none;">Delete</a></td>
+                                {% else %}
+                                    <td style="padding: 8px;"><a href="{% url 'complete' i.id %}" style="color: white; background-color: #27ae60; padding: 5px 12px; border-radius: 5px; text-decoration: none;">Complete</a></td>
+                                    <td style="padding: 8px;"><a href="{% url 'task_delete' i.id %}" style="color: white; background-color: #e74c3c; padding: 5px 12px; border-radius: 5px; text-decoration: none;">Delete</a></td>
+                                {% endif %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Leave Applications -->
+            <div style="text-align: center;">
+                <h3 style="color: #34495e; margin-bottom: 15px;">Leave Applications</h3>
+                <table style="width: 100%; border-collapse: collapse; box-shadow: 0 4px 8px rgba(0,0,0,0.05);">
+                    <thead style="background-color: #f8f4ee; color: #2c3e50;">
+                        <tr>
+                            <th style="padding: 10px;">Date</th>
+                            <th style="padding: 10px;">Reason</th>
+                            <th style="padding: 10px;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in dat %}
+                            <tr style="text-align: center; border-bottom: 1px solid #ddd;">
+                                <td style="padding: 8px;">{{ i.date }}</td>
+                                <td style="padding: 8px;">{{ i.reason }}</td>
+                                <td style="padding: 8px;">
+                                    {% if i.approve == "approved" %}
+                                        <span style="color: green; font-weight: bold;">{{ i.approve }}</span>
+                                    {% elif i.approve == "rejected" %}
+                                        <span style="color: red; font-weight: bold;">{{ i.approve }}</span>
+                                    {% else %}
+                                        <span style="color: #f39c12; font-weight: bold;">{{ i.approve }}</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        {% else %}
+            <!-- Admin Leave Applications -->
+            <div style="text-align: center;">
+                <h3 style="color: #34495e; margin-bottom: 15px;">Leave Applications</h3>
+                <table style="width: 100%; border-collapse: collapse; box-shadow: 0 4px 8px rgba(0,0,0,0.05);">
+                    <thead style="background-color: #f8f4ee; color: #2c3e50;">
+                        <tr>
+                            <th style="padding: 10px;">Student Name</th>
+                            <th style="padding: 10px;">Date</th>
+                            <th style="padding: 10px;">Reason</th>
+                            <th style="padding: 10px;">Status</th>
+                            <th colspan="2" style="padding: 10px;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in laa %}
+                            <tr style="text-align: center; border-bottom: 1px solid #ddd;">
+                                <td style="padding: 8px;">{{ i.student.name }}</td>
+                                <td style="padding: 8px;">{{ i.date }}</td>
+                                <td style="padding: 8px;">{{ i.reason }}</td>
+                                <td style="padding: 8px;">
+                                    {% if i.approve == "approved" %}
+                                        <span style="color: green; font-weight: bold;">{{ i.approve }}</span>
+                                    {% elif i.approve == "rejected" %}
+                                        <span style="color: red; font-weight: bold;">{{ i.approve }}</span>
+                                    {% else %}
+                                        <span style="color: #f39c12; font-weight: bold;">{{ i.approve }}</span>
+                                    {% endif %}
+                                </td>
+                                {% if i.approve == "approved" %}
+                                    <td style="padding: 8px;"><a href="{% url 'reject_leave' i.id %}" style="color: white; background-color: #e74c3c; padding: 5px 12px; border-radius: 5px; text-decoration: none;">Reject</a></td>
+                                {% elif i.approve == "rejected" %}
+                                    <td style="padding: 8px;"><a href="{% url 'approve_leave' i.id %}" style="color: white; background-color: #27ae60; padding: 5px 12px; border-radius: 5px; text-decoration: none;">Approve</a></td>
+                                {% else %}
+                                    <td style="padding: 8px;"><a href="{% url 'approve_leave' i.id %}" style="color: white; background-color: #27ae60; padding: 5px 12px; border-radius: 5px; text-decoration: none;">Approve</a></td>
+                                    <td style="padding: 8px;"><a href="{% url 'reject_leave' i.id %}" style="color: white; background-color: #e74c3c; padding: 5px 12px; border-radius: 5px; text-decoration: none;">Reject</a></td>
+                                {% endif %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+    {% else %}
+        <div style="text-align: center; margin-top: 50px;">
+            <a href="{% url 'login_std' %}" style="color: white; background-color: #3498db; padding: 10px 20px; border-radius: 5px; text-decoration: none; font-weight: bold;">Login</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

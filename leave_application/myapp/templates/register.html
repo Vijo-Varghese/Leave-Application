@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+{% for i in messages %}
+<script>
+    alert("{{ i }}");
+</script>
+{% endfor %}
+
+<h2 style="
+    margin-top: 20px; 
+    font-size: 28px; 
+    color: #2c2c2c; 
+    text-align: center;
+    letter-spacing: 1px;
+">
+    Registration
+</h2>
+
+<form action="{% url 'register' %}" method="post" enctype="multipart/form-data" style="margin-top: 20px;">
+    {% csrf_token %}
+
+    <label for="name">Name:</label>
+    <input type="text" name="name" placeholder="Enter your name">
+
+    <label for="classname">Classname:</label>
+    <input type="text" name="classname" placeholder="Enter your class">
+
+    <label for="username">Username (Email):</label>
+    <input type="email" name="username" placeholder="Enter your email">
+
+    <label for="password">Password:</label>
+    <input type="password" name="password" placeholder="Create password">
+
+    <label for="re_password">Re-enter Password:</label>
+    <input type="password" name="re_password" placeholder="Re-enter password">
+
+    <label for="photo">Photo:</label>
+    <input type="file" name="photo">
+
+    <!-- Elegant Submit Button -->
+    <button type="submit"
+            style="
+                background-color: #4a6274;  /* same soft slate blue */
+                width: 100%;
+                padding: 14px;
+                font-size: 18px;
+                border-radius: 10px;
+                margin-top: 10px;
+                font-weight: 600;
+                letter-spacing: 0.8px;
+                border: none;
+                color: white;
+                cursor: pointer;
+                transition: 0.3s ease;
+            ">
+        Submit
+    </button>
+</form>
+
+<div style="margin-top: 25px; text-align: center;">
+    <a href="{% url 'staff_reg' %}" 
+       style="
+           background-color: #8d7f75; 
+           padding: 10px 24px;
+           border-radius: 8px;
+           color: white;
+           text-decoration: none;
+           font-size: 16px;
+           font-weight: 500;
+           transition: 0.3s ease;
+       ">
+        Are you a Staff? Click here to register
+    </a>
+</div>
+
+{% endblock %}

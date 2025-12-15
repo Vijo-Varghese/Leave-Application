@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<h1>update profile</h1>
+<form action="{%url 'staff_profile' stf.id%}" method="post"  >
+        {%csrf_token%}
+        <label for="name">Name:</label><br>
+        <input type="text" name="name" value="{{stf.name}}"><br>
+        <label for="username">Username:</label><br>
+        <input type="text" name="username" value="{{stf.username}}"><br>
+        <label for="password">Password:</label><br>
+        <input type="password" name="password" value="{{stf.password}}"><br>
+        <button type="submit">submit</button>
+
+        
+    </form>
+
+        {% endblock %}

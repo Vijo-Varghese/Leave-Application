@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+    <h2 style="text-align:center; margin-bottom:20px; color:inherit;">
+        STAFF REGISTRATION
+    </h2>
+
+    <form action="{% url 'staff_reg1' %}" method="post" style="max-width:400px; margin:auto;">
+        {% csrf_token %}
+
+        <label for="name">Name:</label>
+        <input type="text" name="name" id="name"><br>
+
+        <label for="username">Username:</label>
+        <input type="email" name="username" id="username"><br>
+
+        <label for="password">Password:</label>
+        <input type="password" name="password" id="password"><br>
+
+        <label for="re_password">Re Password:</label>
+        <input type="password" name="re_password" id="re_password"><br>
+
+        <button type="submit"
+         style="
+                background-color: #4a6274;  /* same soft slate blue */
+                width: 100%;
+                padding: 14px;
+                font-size: 18px;
+                border-radius: 10px;
+                margin-top: 10px;
+                font-weight: 600;
+                letter-spacing: 0.8px;
+                border: none;
+                color: white;
+                cursor: pointer;
+                transition: 0.3s ease;
+            ">Submit</button>
+    </form>
+
+{% endblock %}
+

@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+
+{% for i in messages %}
+<script>
+    alert("{{ i }}");
+</script>
+{% endfor %}
+
+<h2 style="
+    margin-top: 20px; 
+    font-size: 30px; 
+    color: #2c2c2c;
+    text-align: center;
+    letter-spacing: 1px;
+">Login</h2>
+
+<form action="{% url 'login_std' %}" method="post" style="margin-top: 25px;">
+    {% csrf_token %}
+
+    <label for="name">Username:</label>
+    <input type="text" name="username" placeholder="Enter your username">
+
+    <label for="password">Password:</label>
+    <input type="password" name="password" placeholder="Enter your password">
+
+    <!-- BIG BEAUTIFUL BUTTON -->
+    <button type="submit" 
+            style="
+                background-color: #4a6274;  /* soft slate blue */
+                width: 100%;
+                padding: 14px;
+                font-size: 18px;
+                border-radius: 10px;
+                margin-top: 10px;
+                font-weight: 600;
+                letter-spacing: 0.8px;
+                border: none;
+                color: white;
+                cursor: pointer;
+                transition: 0.3s ease;
+            ">
+        Login
+    </button>
+</form>
+
+<div style="text-align: center; margin-top: 30px;">
+    <a href="{% url 'register' %}" 
+       style="
+            background-color: #8d7f75; 
+            padding: 10px 24px;
+            border-radius: 8px;
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: 0.3s ease;
+        ">
+       Create Account
+    </a>
+</div>
+
+{% endblock %}
+
